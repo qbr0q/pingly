@@ -8,4 +8,6 @@ class Registration(StatesGroup):
     active_chat = State()
     interests = State()
     choose_interests = State()
+    settings = State()
+    choose_settings = State()
 

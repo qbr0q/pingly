@@ -9,8 +9,11 @@
     "cancel_search": "Search cancelled ✖\n\nWhenever you're ready, we'll find someone for you! 👋",
     "stop": "Chat ended 👋\n\nYou've ended the conversation. Thanks for spending this time with Pingly!",
     "partner_stop": "Your chat partner ended the conversation 👋\n\nYour conversation has come to an end. Would you like to find someone else?",
-    "interests": "Customize your search ❤\nChoose conversation topics and your preferred chat partner's gender.\n\nCurrent settings:\nTopic: {search_topic}\nChat partner's gender: {search_gender}",
-    "choose_interests": "Choose the topics you're interested in."
+    "interests": "Customize your search ❤ \nChoose conversation topics and your preferred chat partner's gender.\n\nCurrent preferences:\nTopic: {search_topic}\nChat partner's gender: {search_gender}",
+    "settings": "Make Pingly yours ⚙ \n\nCurrent settings:\nInterface language: {interface_language}\nChat language: {search_language}",
+    "choose_interests": "Choose the topics you're interested in.",
+    "choose_interface_language": "Choose Pingly's interface language.",
+    "choose_search_language": "Choose the language you'd like to chat in."
   },
   "buttons": {
     "main_menu": {
@@ -41,6 +44,20 @@
       "F": {"title": "👩 Women"},
       "any": {"title": "🌍 No preference"},
       "back": {"title": "↩ Back"}
+    },
+    "settings": {
+      "interface_language": {
+        "title": "🌐 Interface language"
+      },
+      "search_language": {
+        "title": "💬 Chat language"
+      },
+      "back": {
+        "title": "↩ Back"
+      }
+    },
+    "back": {
+      "title": "↩ Back"
     }
   },
   "system": {

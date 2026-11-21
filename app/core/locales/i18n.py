@@ -12,6 +12,9 @@ class Translator:
         self._cache: dict[str, dict[str, Any]] = {}
         self.load_locales()
 
+    def force_set_lang(self, lang):
+        self._lang = lang
+
     def load_locales(self) -> None:
         """Загружает все языковые файлы в оперативную память при старте."""
         for file_path in self._locales_dir.glob("*.json"):
@@ -20,9 +23,10 @@ class Translator:
                 self._cache[lang_code] = json.load(f)
         print(f"🌍 Загружены локализации для языков: {list(self._cache.keys())}")
 
-    def _get_lang_data(self, priority_lang: str = None):
-        lang = priority_lang or self._lang
-        return self._cache.get(lang, self._cache.get("en", {}))
+    def _get_lang_data(self):
+        return self._cache.get(
+            self._lang, self._cache.get("en", {})
+        )
 
     def get(self, key: str, priority_lang: str = None,
             only_title=False, **kwargs: Any) -> str | dict[str, str]:

@@ -9,8 +9,11 @@
     "cancel_search": "Поиск отменён ✖\n\nБудешь готов — найдём тебе собеседника! \uD83D\uDC4B",
     "stop": "Диалог завершён \uD83D\uDC4B\n\nТы завершил общение. Спасибо, что провёл это время с Pingly!",
     "partner_stop": "Собеседник завершил диалог \uD83D\uDC4B\n\nВаше общение подошло к концу. Хочешь найти кого-нибудь ещё?",
-    "interests": "Настрой поиск под себя ❤\nВыбери темы общения и пол собеседника.\n\nТекущие настройки:\nТема: {search_topic}\nПол собеседника: {search_gender}",
-    "choose_interests": "Выбери интересующие тебя темы."
+    "interests": "Настрой поиск под себя ❤\nВыбери темы общения и пол собеседника.\n\nТекущие интересы:\nТема: {search_topic}\nПол собеседника: {search_gender}",
+    "settings": "Настрой Pingly под себя ⚙️\n\nТекущие настройки:\nЯзык интерфейса: {interface_language}\nЯзык общения: {search_language}",
+    "choose_interests": "Выбери интересующие тебя темы",
+    "choose_interface_language": "Выбери язык интерфейса Pingly",
+    "choose_search_language": "Выбери, на каком языке хочешь общаться"
   },
   "buttons": {
     "main_menu": {
@@ -63,6 +66,20 @@
       "back": {
         "title": "↩ Назад"
       }
+    },
+    "settings": {
+      "interface_language": {
+        "title": "🌐 Язык интерфейса"
+      },
+      "search_language": {
+        "title": "💬 Язык общения"
+      },
+      "back": {
+        "title": "↩ Назад"
+      }
+    },
+    "back": {
+      "title": "↩ Назад"
     }
   },
   "system": {

@@ -7,7 +7,7 @@ from app.bot.keyboards.reply_keyboards import get_keyboard_by_path
 from app.bot.shemas.room import CharActionDTO
 from app.core.locales import Translator
 from app.core.enums.redis import MatchResult
-from app.core.enums.user import UserTopic
+from app.core.enums.user import UserTopic, UserLanguage
 from app.database.models import User
 from app.services.queue import queue_manager
 
@@ -85,9 +85,25 @@ async def show_interests_menu(message, state, user, i18n):
     await state.set_state(Registration.interests)
 
 
+async def show_settings_menu(message, state, user, i18n):
+    interface_language = getattr(UserLanguage, user.interface_language.upper())
+    search_language = getattr(UserLanguage, user.search_language.upper())
+
+    await message.answer(
+        i18n.get("message.settings",
+                 interface_language=interface_language, search_language=search_language),
+        reply_markup=get_keyboard_by_path("buttons.settings")
+    )
+    await state.set_state(Registration.settings)
+
+
 def get_search_info(user, i18n):
     search_topic = i18n.get("system.topics")[user.topic] \
         if user.topic else UserTopic.ALL
     search_gender = i18n.get("system.gender")[user.search_gender] \
         if user.search_gender else i18n.get("system.gender.any")
     return search_topic, search_gender
+
+
+def get_setting_key_mapper(i18n):
+    return {v: k for k, v in i18n.get("buttons.settings", only_title=True).items()}
