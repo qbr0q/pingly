@@ -6,13 +6,14 @@ from app.bot.handlers.states import Registration
 from app.bot.handlers.registration.mapper import BTN_TO_LANG_MAP, LANG_CODE_MAP
 from app.bot.handlers.utils import show_main_menu
 from app.bot.keyboards.reply_keyboards import get_keyboard_by_path, get_keyboard_by_data
-from app.core.enums.user import UserLanguage
+from app.core.enums.user import UserLanguage, UserGender
 from app.core.locales import Translator
 from app.database.models import User
 from app.services.queue import queue_manager
 from app.services.room import room_manager
 from .utils import process_search, get_action_config, \
-    leave_chat, show_interests_menu, show_settings_menu, get_setting_key_mapper
+    leave_chat, show_interests_menu, show_settings_menu, \
+    get_setting_key_mapper, update_user_data
 
 
 router = Router()
@@ -115,25 +116,19 @@ async def interests_process(message: Message, state: FSMContext,
             )
         )
         await state.set_state(Registration.choose_interests)
+        await state.update_data(current_setting_key="topic")
 
     elif msg_text == buttons.get("gender"):
-        pass
-
-
-@router.message(Registration.choose_interests)
-async def choose_interests_process(message: Message, state: FSMContext,
-                                   user: User, i18n: Translator):
-    sys_topics = i18n.get("system.topics")
-    msg_text = message.text
-
-    if msg_text == sys_topics.get("back"):
-        await show_interests_menu(message, state, user, i18n)
-    else:
-        sys_topics_rev = {v: k for k, v in sys_topics.items()}
-        new_topic = sys_topics_rev.get(message.text)
-        if new_topic:
-            user.topic = new_topic
-            await show_interests_menu(message, state, user, i18n)
+        buttons = i18n.get("system.gender")
+        buttons_data = [v for k, v in buttons.items() if user.search_gender != k]
+        buttons_data.append(i18n.get("buttons.back"))
+        danger = i18n.get("message.danger_gender") if user.gender is None else ""
+        await message.answer(
+            i18n.get("message.choose_search_gender", danger=danger),
+            reply_markup=get_keyboard_by_data(buttons_data)
+        )
+        await state.set_state(Registration.choose_interests)
+        await state.update_data(current_setting_key="search_gender")
 
 
 @router.message(Registration.settings)
@@ -147,34 +142,48 @@ async def settings_process(message: Message, state: FSMContext,
     else:
         setting_key_mapper = get_setting_key_mapper(i18n)
         settings_key = setting_key_mapper.get(msg_text)
-        raw_user_setting_value = getattr(user, settings_key, None)
-        user_setting_value = raw_user_setting_value.upper() \
-            if isinstance(raw_user_setting_value, str) else None
-        dtn_data = {"title": i.value for i in UserLanguage if user_setting_value != i.name}
+        dtn_data = []
+        if "language" in settings_key:
+            raw_user_setting_value = getattr(user, settings_key, None)
+            user_setting_value = raw_user_setting_value.upper() \
+                if isinstance(raw_user_setting_value, str) else None
+            dtn_data = [{"title": i.value} for i in UserLanguage if user_setting_value != i.name]
+        elif "gender" in settings_key:
+            buttons = i18n.get("system.gender")
+            dtn_data = [v for k, v in buttons.items() if user.search_gender != k]
+        dtn_data.append(i18n.get("buttons.back"))
         await message.answer(
             i18n.get(f"message.choose_{settings_key}"),
             reply_markup=get_keyboard_by_data(
-                (dtn_data, i18n.get("buttons.back"))
+                dtn_data
             )
         )
         await state.set_state(Registration.choose_settings)
         await state.update_data(current_setting_key=settings_key)
 
 
+@router.message(Registration.choose_interests)
+async def choose_interests_process(message: Message, state: FSMContext,
+                                   user: User, i18n: Translator):
+    if message.text == i18n.get("buttons.back.title"):
+        await show_interests_menu(message, state, user, i18n)
+    else:
+        current_setting_key = await state.get_value("current_setting_key")
+        update_user_data(user, i18n, message.text, current_setting_key)
+        await show_interests_menu(message, state, user, i18n)
+
+
 @router.message(Registration.choose_settings)
 async def choose_settings_process(message: Message, state: FSMContext,
                                   user: User, i18n: Translator):
-    msg_text = message.text
-
-    if msg_text == i18n.get("buttons.back.title"):
+    if message.text == i18n.get("buttons.back.title"):
         await show_settings_menu(message, state, user, i18n)
     else:
         current_setting_key = await state.get_value("current_setting_key")
-        lang_code = LANG_CODE_MAP.get(msg_text)
-        if lang_code:
-            setattr(user, current_setting_key, lang_code)
-            i18n.force_set_lang(user.interface_language)
-            await show_settings_menu(message, state, user, i18n)
+        update_user_data(user, i18n, message.text, current_setting_key)
+
+        i18n.force_set_lang(user.interface_language)
+        await show_settings_menu(message, state, user, i18n)
 
 
 # fixme: разбить message, button и тд для i18n в ENUM-справочники для единого источника истины

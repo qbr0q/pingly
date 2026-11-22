@@ -98,12 +98,31 @@ async def show_settings_menu(message, state, user, i18n):
 
 
 def get_search_info(user, i18n):
-    search_topic = i18n.get("system.topics")[user.topic] \
+    system_topics = i18n.get("buttons.topics", only_title=True)
+    system_genders = i18n.get("system.gender", only_title=True)
+
+    search_topic = system_topics[user.topic] \
         if user.topic else UserTopic.ALL
-    search_gender = i18n.get("system.gender")[user.search_gender] \
+    search_gender = system_genders[user.search_gender] \
         if user.search_gender else i18n.get("system.gender.any")
     return search_topic, search_gender
 
 
 def get_setting_key_mapper(i18n):
     return {v: k for k, v in i18n.get("buttons.settings", only_title=True).items()}
+
+
+def get_system_map(i18n):
+    system_topics = i18n.get("buttons.topics", only_title_reverse=True)
+    system_genser = i18n.get("system.gender", only_title_reverse=True)
+    system_languages = {i.value: i.name.lower() for i in UserLanguage}
+    main_mapper = system_topics | system_genser | system_languages
+    return main_mapper
+
+
+def update_user_data(user, i18n, value, field):
+    system_map = get_system_map(i18n)
+    if value in system_map:
+        setattr(
+            user, field, system_map.get(value)
+        )

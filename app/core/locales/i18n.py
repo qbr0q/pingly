@@ -28,12 +28,12 @@ class Translator:
             self._lang, self._cache.get("en", {})
         )
 
-    def get(self, key: str, priority_lang: str = None,
-            only_title=False, **kwargs: Any) -> str | dict[str, str]:
+    def get(self, key: str, only_title=False, only_title_reverse=False,
+            **kwargs: Any) -> str | dict[str, str]:
         """
         Достает текст из кэша по точечной нотации и подставляет аргументы.
         """
-        lang_data = self._get_lang_data(priority_lang)
+        lang_data = self._get_lang_data()
         keys = key.split(".")
         val = lang_data
 
@@ -51,8 +51,11 @@ class Translator:
         if kwargs and isinstance(val, str):
             return val.format(**kwargs)
 
-        if only_title and isinstance(val, dict):
-            val = {i: j["title"] for i, j in val.items()}
+        if isinstance(val, dict):
+            if only_title:
+                val = {i: j["title"] for i, j in val.items()}
+            elif only_title_reverse:
+                val = {j["title"]: i for i, j in val.items()}
 
         return val
 

@@ -13,20 +13,35 @@
     "settings": "Настрой Pingly под себя ⚙️\n\nТекущие настройки:\nЯзык интерфейса: {interface_language}\nЯзык общения: {search_language}",
     "choose_interests": "Выбери интересующие тебя темы",
     "choose_interface_language": "Выбери язык интерфейса Pingly",
-    "choose_search_language": "Выбери, на каком языке хочешь общаться"
+    "choose_search_language": "Выбери, на каком языке хочешь общаться",
+    "choose_search_gender": "выбери кого ищешь вац{danger}",
+    "choose_gender": "выбери свой пол ваццццок",
+    "danger_gender": "\n\n⚠ У вас не указан собственный пол! Это может ограничить количество подходящих собеседников.\nУкажите свой пол в Настройки -> пол, либо через команду /set, чтобы поиск работал точнее."
   },
   "buttons": {
     "main_menu": {
-      "next": {"title": "🎲 Найти собеседника"},
-      "interests": {"title": "❤ Интересы"},
-      "settings": {"title": "⚙ Настройки"}
+      "next": {
+        "title": "🎲 Найти собеседника"
+      },
+      "interests": {
+        "title": "❤ Интересы"
+      },
+      "settings": {
+        "title": "⚙ Настройки"
+      }
     },
     "waiting": {
-      "cancel_search": {"title": "✖ Отменить поиск"}
+      "cancel_search": {
+        "title": "✖ Отменить поиск"
+      }
     },
     "active_chat": {
-      "next": {"title": "⏭ Следующий"},
-      "stop": {"title": "✖ Завершить"}
+      "next": {
+        "title": "⏭ Следующий"
+      },
+      "stop": {
+        "title": "✖ Завершить"
+      }
     },
     "interests": {
       "topics": {
@@ -53,26 +68,15 @@
         "title": "↩ Назад"
       }
     },
-    "gender": {
-      "M": {
-        "title": "👨 Парней"
-      },
-      "F": {
-        "title": "👩 Девушек"
-      },
-      "any": {
-        "title": "🌍 Без разницы"
-      },
-      "back": {
-        "title": "↩ Назад"
-      }
-    },
     "settings": {
       "interface_language": {
         "title": "🌐 Язык интерфейса"
       },
       "search_language": {
         "title": "💬 Язык общения"
+      },
+      "gender": {
+        "title": "твой пол уцы"
       },
       "back": {
         "title": "↩ Назад"
@@ -83,16 +87,16 @@
     }
   },
   "system": {
-    "topics": {
-      "all": "\uD83C\uDF0D Все темы",
-      "it": "\uD83D\uDCBB IT",
-      "crypto": "₿ Криптовалюта",
-      "back": "↩ Назад"
-    },
     "gender": {
-      "M": "Парней",
-      "F": "Девушек",
-      "any": "Всех"
+      "m": {
+        "title": "Парней"
+      },
+      "f": {
+        "title": "Девушек"
+      },
+      "any": {
+        "title": "Всех"
+      }
     }
   }
 }

@@ -61,16 +61,16 @@
     }
   },
   "system": {
-    "topics": {
-      "all": "🌍 All topics",
-      "it": "💻 IT",
-      "crypto": "₿ Cryptocurrency",
-      "back": "↩ Back"
-    },
     "gender": {
-      "M": "Men",
-      "F": "Women",
-      "any": "Everyone"
+      "m": {
+        "title": "Men"
+      },
+      "f": {
+        "title": "Women"
+      },
+      "any": {
+        "title": "Everyone"
+      }
     }
   }
 }

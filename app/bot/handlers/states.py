@@ -10,4 +10,3 @@ class Registration(StatesGroup):
     choose_interests = State()
     settings = State()
     choose_settings = State()
-

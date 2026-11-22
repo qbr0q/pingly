@@ -14,8 +14,9 @@ class UserLanguage(StrEnum):
 
 
 class UserGender(StrEnum):
-    MALE = "M"
-    FEMALE = "F"
+    MALE = "m"
+    FEMALE = "f"
+    ANY = "any"
 
 
 class UserTopic(StrEnum):
