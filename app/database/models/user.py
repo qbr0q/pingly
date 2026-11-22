@@ -29,7 +29,7 @@ class User(SQLModel, table=True):
     telegram_id: int = Field(sa_column=Column(BigInteger, unique=True))
     status: str = Field(default=UserStatus.IDLE)
     topic: str = Field(default=UserTopic.ALL, nullable=True)
-    gender: str = Field(nullable=True)
+    gender: str = Field(default=UserGender.ANY)
     search_gender: str = Field(default=UserGender.ANY)
     interface_language: str
     search_language: str

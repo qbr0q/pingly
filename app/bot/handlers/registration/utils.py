@@ -86,12 +86,15 @@ async def show_interests_menu(message, state, user, i18n):
 
 
 async def show_settings_menu(message, state, user, i18n):
+    rb_gender = i18n.get("system.gender", only_title=True)
     interface_language = getattr(UserLanguage, user.interface_language.upper())
     search_language = getattr(UserLanguage, user.search_language.upper())
+    gender = rb_gender.get(user.gender)
 
     await message.answer(
         i18n.get("message.settings",
-                 interface_language=interface_language, search_language=search_language),
+                 interface_language=interface_language,
+                 search_language=search_language, gender=gender),
         reply_markup=get_keyboard_by_path("buttons.settings")
     )
     await state.set_state(Registration.settings)
@@ -99,12 +102,12 @@ async def show_settings_menu(message, state, user, i18n):
 
 def get_search_info(user, i18n):
     system_topics = i18n.get("buttons.topics", only_title=True)
-    system_genders = i18n.get("system.gender", only_title=True)
+    system_genders = i18n.get("system.search_gender", only_title=True)
 
     search_topic = system_topics[user.topic] \
         if user.topic else UserTopic.ALL
     search_gender = system_genders[user.search_gender] \
-        if user.search_gender else i18n.get("system.gender.any")
+        if user.search_gender else i18n.get("system.search_gender.any")
     return search_topic, search_gender
 
 
@@ -114,9 +117,10 @@ def get_setting_key_mapper(i18n):
 
 def get_system_map(i18n):
     system_topics = i18n.get("buttons.topics", only_title_reverse=True)
-    system_genser = i18n.get("system.gender", only_title_reverse=True)
+    system_search_gender = i18n.get("system.search_gender", only_title_reverse=True)
+    system_gender = i18n.get("system.gender", only_title_reverse=True)
     system_languages = {i.value: i.name.lower() for i in UserLanguage}
-    main_mapper = system_topics | system_genser | system_languages
+    main_mapper = system_topics | system_search_gender | system_gender | system_languages
     return main_mapper
 
 

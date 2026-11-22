@@ -1,49 +1,72 @@
 {
   "start": {
-    "welcome": "Hi! 👋 Welcome to Pingly!\nHere you can meet new people, chat, and find interesting people from all over the world.\nFirst, let's choose your interface language."
+    "welcome": "Hi! 👋 Welcome to Pingly!\nHere you can meet new people, chat, and find interesting people from all over the world.\nFirst, let's choose your interface language"
   },
   "message": {
     "main_menu": "Ready to meet someone new?\nFind a random chat partner, choose your interests, or customize your search.\n\n/info — list of available commands",
-    "search_process": "Finding a chat partner 🔎\nWe're looking for someone for you. It may take a little while — you'll meet someone soon!\n\nTo cancel the search, tap the button below or send the /stop command.",
-    "found": "You've found a chat partner! 👋\n\nIf you'd like to meet someone else, tap \"Next\" or send /next.\nTo end the conversation, tap \"End\" or send /stop.",
+    "search_process": "Finding a chat partner 🔎\nWe're looking for someone for you. It may take a little while — you'll meet someone soon!\n\nTo cancel the search, tap the button below or send the /stop command",
+    "found": "You've found a chat partner! 👋\n\nIf you'd like to meet someone else, tap \"Next\" or send /next.\nTo end the conversation, tap \"End\" or send /stop",
     "cancel_search": "Search cancelled ✖\n\nWhenever you're ready, we'll find someone for you! 👋",
     "stop": "Chat ended 👋\n\nYou've ended the conversation. Thanks for spending this time with Pingly!",
     "partner_stop": "Your chat partner ended the conversation 👋\n\nYour conversation has come to an end. Would you like to find someone else?",
-    "interests": "Customize your search ❤ \nChoose conversation topics and your preferred chat partner's gender.\n\nCurrent preferences:\nTopic: {search_topic}\nChat partner's gender: {search_gender}",
-    "settings": "Make Pingly yours ⚙ \n\nCurrent settings:\nInterface language: {interface_language}\nChat language: {search_language}",
-    "choose_interests": "Choose the topics you're interested in.",
-    "choose_interface_language": "Choose Pingly's interface language.",
-    "choose_search_language": "Choose the language you'd like to chat in."
+    "interests": "❤ Customize your search\nChoose conversation topics and your preferred chat partner's gender.\n\nCurrent preferences:\nTopic: {search_topic}\nChat partner's gender: {search_gender}",
+    "settings": "⚙ Make Pingly yours\n\nCurrent settings:\nYour gender: {gender}\nInterface language: {interface_language}\nChat language: {search_language}",
+    "choose_interests": "Choose the topics you're interested in",
+    "choose_interface_language": "Choose Pingly's interface language",
+    "choose_search_language": "Choose the language you'd like to chat in",
+    "choose_search_gender": "Choose who you'd like to chat with",
+    "choose_gender": "Choose your gender",
+    "danger_gender": "\n\n⚠ You haven't specified your gender yet! This may limit the number of potential chat partners.\nYou can set your gender in Settings -> Gender or by using the /set command to get more accurate matches"
   },
   "buttons": {
     "main_menu": {
-      "next": {"title": "🎲 Find a chat partner"},
-      "interests": {"title": "❤ Interests"},
-      "settings": {"title": "⚙ Settings"}
+      "next": {
+        "title": "🎲 Find a chat partner"
+      },
+      "interests": {
+        "title": "❤ Interests"
+      },
+      "settings": {
+        "title": "⚙ Settings"
+      }
     },
     "waiting": {
-      "cancel_search": {"title": "✖ Cancel search"}
+      "cancel_search": {
+        "title": "✖ Cancel search"
+      }
     },
     "active_chat": {
-      "next": {"title": "⏭ Next"},
-      "stop": {"title": "✖️ End chat"}
+      "next": {
+        "title": "⏭ Next"
+      },
+      "stop": {
+        "title": "✖ End chat"
+      }
     },
     "interests": {
-      "topics": {"title": "💬 Conversation topics"},
-      "gender": {"title": "👤 Chat partner's gender"},
-      "back": {"title": "↩ Back"}
+      "topics": {
+        "title": "💬 Conversation topics"
+      },
+      "gender": {
+        "title": "👤 Chat partner's gender"
+      },
+      "back": {
+        "title": "↩ Back"
+      }
     },
     "topics": {
-      "all": {"title": "🌍 All topics"},
-      "it": {"title": "💻 IT"},
-      "crypto": {"title": "₿ Cryptocurrency"},
-      "back": {"title": "↩ Back"}
-    },
-    "gender": {
-      "M": {"title": "👨 Men"},
-      "F": {"title": "👩 Women"},
-      "any": {"title": "🌍 No preference"},
-      "back": {"title": "↩ Back"}
+      "all": {
+        "title": "🌍 All topics"
+      },
+      "it": {
+        "title": "💻 IT"
+      },
+      "crypto": {
+        "title": "\uD83D\uDCB9 Crypto"
+      },
+      "back": {
+        "title": "↩ Back"
+      }
     },
     "settings": {
       "interface_language": {
@@ -51,6 +74,9 @@
       },
       "search_language": {
         "title": "💬 Chat language"
+      },
+      "gender": {
+        "title": "👤 Your gender"
       },
       "back": {
         "title": "↩ Back"
@@ -61,6 +87,17 @@
     }
   },
   "system": {
+    "search_gender": {
+      "m": {
+        "title": "Men"
+      },
+      "f": {
+        "title": "Women"
+      },
+      "any": {
+        "title": "Всех"
+      }
+    },
     "gender": {
       "m": {
         "title": "Men"
@@ -69,7 +106,7 @@
         "title": "Women"
       },
       "any": {
-        "title": "Everyone"
+        "title": "Not selected"
       }
     }
   }

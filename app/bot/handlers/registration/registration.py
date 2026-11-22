@@ -3,7 +3,7 @@ from aiogram.types import Message
 from aiogram.fsm.context import FSMContext
 
 from app.bot.handlers.states import Registration
-from app.bot.handlers.registration.mapper import BTN_TO_LANG_MAP, LANG_CODE_MAP
+from app.bot.handlers.registration.mapper import BTN_TO_LANG_MAP
 from app.bot.handlers.utils import show_main_menu
 from app.bot.keyboards.reply_keyboards import get_keyboard_by_path, get_keyboard_by_data
 from app.core.enums.user import UserLanguage, UserGender
@@ -119,10 +119,11 @@ async def interests_process(message: Message, state: FSMContext,
         await state.update_data(current_setting_key="topic")
 
     elif msg_text == buttons.get("gender"):
-        buttons = i18n.get("system.gender")
+        buttons = i18n.get("system.search_gender")
         buttons_data = [v for k, v in buttons.items() if user.search_gender != k]
         buttons_data.append(i18n.get("buttons.back"))
-        danger = i18n.get("message.danger_gender") if user.gender is None else ""
+        danger = i18n.get("message.danger_gender") \
+            if user.gender == UserGender.ANY else ""
         await message.answer(
             i18n.get("message.choose_search_gender", danger=danger),
             reply_markup=get_keyboard_by_data(buttons_data)
@@ -150,7 +151,7 @@ async def settings_process(message: Message, state: FSMContext,
             dtn_data = [{"title": i.value} for i in UserLanguage if user_setting_value != i.name]
         elif "gender" in settings_key:
             buttons = i18n.get("system.gender")
-            dtn_data = [v for k, v in buttons.items() if user.search_gender != k]
+            dtn_data = [v for k, v in buttons.items() if user.gender != k]
         dtn_data.append(i18n.get("buttons.back"))
         await message.answer(
             i18n.get(f"message.choose_{settings_key}"),
@@ -187,3 +188,4 @@ async def choose_settings_process(message: Message, state: FSMContext,
 
 
 # fixme: разбить message, button и тд для i18n в ENUM-справочники для единого источника истины
+# fixme: протестировать на случайный ввод (не по кнопкам)
