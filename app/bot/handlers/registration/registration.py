@@ -10,10 +10,8 @@ from app.core.enums.user import UserLanguage, UserGender
 from app.core.locales import Translator
 from app.database.models import User
 from app.services.queue import queue_manager
-from app.services.room import room_manager
-from .utils import process_search, get_action_config, \
-    leave_chat, show_interests_menu, show_settings_menu, \
-    get_setting_key_mapper, update_user_data
+from .utils import process_search, show_interests_menu, \
+    show_settings_menu, get_setting_key_mapper, update_user_data, process_active_chat
 
 
 router = Router()
@@ -62,38 +60,9 @@ async def waiting_process(message: Message, state: FSMContext,
 @router.message(Registration.active_chat)
 async def active_chat_process(message: Message, state: FSMContext,
                               user: User, i18n: Translator):
-    buttons = i18n.get("buttons.active_chat", only_title=True)
-
-    receiver_ids = await room_manager.get_receiver_ids(
-        str(message.from_user.id)
+    await process_active_chat(
+        message, state, user, i18n
     )
-    msg_text = message.text
-
-    if msg_text in buttons.values():
-        btn_to_msg_map = get_action_config(i18n)
-        action_config = btn_to_msg_map.get(
-            msg_text
-        )
-        receiver_message = action_config.partner_message
-        await leave_chat(
-            state, action_config.current_user_state,
-            user.telegram_id, message.bot.id
-        )
-        await message.answer(
-            action_config.current_user_message,
-            reply_markup=action_config.current_user_markup
-        )
-        if msg_text == buttons.get("next"):
-            await process_search(message, state, user, i18n)
-    else:
-        receiver_message = msg_text
-        action_config = None
-
-    for chat_id in receiver_ids:
-        await message.bot.send_message(
-            chat_id=chat_id, text=receiver_message,
-            reply_markup=action_config.partner_markup if action_config else None
-        )
 
 
 @router.message(Registration.interests)
@@ -189,3 +158,4 @@ async def choose_settings_process(message: Message, state: FSMContext,
 
 # fixme: разбить message, button и тд для i18n в ENUM-справочники для единого источника истины
 # fixme: протестировать на случайный ввод (не по кнопкам)
+# fixme: start при активном диалоге

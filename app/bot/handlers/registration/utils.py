@@ -3,13 +3,15 @@ from aiogram.fsm.context import FSMContext
 from aiogram.fsm.storage.base import StorageKey
 
 from app.bot.handlers.states import Registration
+from app.bot.handlers.command.utils import get_button_command_map
 from app.bot.keyboards.reply_keyboards import get_keyboard_by_path
-from app.bot.shemas.room import CharActionDTO
+from app.bot.shemas.room import ChatActionDTO
 from app.core.locales import Translator
 from app.core.enums.redis import MatchResult
 from app.core.enums.user import UserTopic, UserLanguage
 from app.database.models import User
 from app.services.queue import queue_manager
+from app.services.room import room_manager
 
 
 async def set_user_state(state, new_state, bot_id, user_id):
@@ -26,6 +28,8 @@ async def process_search(message: Message, state: FSMContext,
         reply_markup=get_keyboard_by_path("buttons.waiting")
     )
     await state.set_state(Registration.waiting)
+
+    await queue_manager.throw_user_preference(user)
     result = await queue_manager.process_search(user)
     if result.status == MatchResult.MATCHED:
         for chat_id in result.user_ids:
@@ -43,7 +47,7 @@ def get_action_config(i18n: Translator):
     msg_partner_stop = i18n.get("message.partner_stop")
     msg_stop = i18n.get("message.stop")
 
-    next_config = CharActionDTO(
+    next_config = ChatActionDTO(
         current_user_message=msg_stop,
         partner_message=msg_partner_stop,
         current_user_state=Registration.waiting,
@@ -51,7 +55,7 @@ def get_action_config(i18n: Translator):
         current_user_markup=get_keyboard_by_path("buttons.waiting"),
         partner_markup=main_menu_buttons
     )
-    stop_config = CharActionDTO(
+    stop_config = ChatActionDTO(
         current_user_message=msg_stop,
         partner_message=msg_partner_stop,
         current_user_state=Registration.main_menu,
@@ -129,4 +133,50 @@ def update_user_data(user, i18n, value, field):
     if value in system_map:
         setattr(
             user, field, system_map.get(value)
+        )
+
+
+async def build_active_chat_response(message, state, user, i18n):
+    buttons = i18n.get("buttons.active_chat", only_title=True)
+
+    receiver_ids = await room_manager.get_receiver_ids(
+        str(message.from_user.id)
+    )
+    msg_value = message.text
+    if msg_value.startswith("/"):
+        button_command_map = get_button_command_map(i18n)
+        msg_value = button_command_map.get(msg_value)
+
+    if msg_value in buttons.values():
+        btn_to_msg_map = get_action_config(i18n)
+        action_config = btn_to_msg_map.get(
+            msg_value
+        )
+        receiver_message = action_config.partner_message
+        await leave_chat(
+            state, action_config.current_user_state,
+            user.telegram_id, message.bot.id
+        )
+        await message.answer(
+            action_config.current_user_message,
+            reply_markup=action_config.current_user_markup
+        )
+        if msg_value == buttons.get("next"):
+            await process_search(message, state, user, i18n)
+    else:
+        receiver_message = msg_value
+        action_config = None
+
+    return action_config, receiver_ids, receiver_message
+
+
+async def process_active_chat(message, state, user, i18n) -> None:
+    action_config, receiver_ids, receiver_message = await build_active_chat_response(
+        message, state, user, i18n
+    )
+    for chat_id in receiver_ids:
+        await message.bot.send_message(
+            chat_id=chat_id,
+            text=receiver_message,
+            reply_markup=action_config.partner_markup if action_config else None,
         )

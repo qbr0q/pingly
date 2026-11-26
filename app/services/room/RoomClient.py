@@ -23,7 +23,7 @@ class RoomClient:
         return str(uuid.uuid4())
 
     async def _get_user_room_id(self, user_id):
-        return await self.redis.get(f"{StreamType.USER_ROOM}:{user_id}:{StreamType.ROOM}")
+        return await self.redis.get(f"{StreamType.USER}:{user_id}:{StreamType.ROOM}")
 
     async def _get_other_members(self, room_id, current_user_id):
         all_members = await self.redis.smembers(f"{StreamType.ROOM}:{room_id}")
@@ -31,8 +31,8 @@ class RoomClient:
 
     async def get_receiver_ids(self, current_user_id):
         room_id = await self._get_user_room_id(current_user_id)
-        a = await self._get_other_members(room_id, current_user_id)
-        return a
+        other_members = await self._get_other_members(room_id, current_user_id)
+        return other_members
 
 
 room_manager = RoomClient()

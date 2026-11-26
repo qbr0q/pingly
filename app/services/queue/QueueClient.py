@@ -23,7 +23,7 @@ class QueueClient:
 
     @staticmethod
     def get_user_mapping_room(u_id):
-        return f"{StreamType.USER_ROOM}:{u_id}:{StreamType.ROOM}"
+        return f"{StreamType.USER}:{u_id}:{StreamType.ROOM}"
 
     @staticmethod
     def get_room_key(room_id):
@@ -48,7 +48,8 @@ class QueueClient:
         active_key = StreamType.ACTIVE
 
         status, partner_id = await self._script(
-            keys=[queue_key, queue_set_key, active_key], args=[user_id]
+            keys=[queue_key, queue_set_key, active_key],
+            args=[user_id, user.gender, user.search_gender]
         )
 
         if status == MatchResult.MATCHED:
@@ -123,6 +124,21 @@ class QueueClient:
         )
         await self.redis.delete(
             user_room_mapping_key
+        )
+
+    async def is_user_active(self, u_id):
+        return await self.redis.sismember(
+            StreamType.ACTIVE, u_id
+        )
+
+    async def throw_user_preference(self, user):
+        await self.redis.set(
+            f"{StreamType.USER}:{user.telegram_id}:{StreamType.PREFERENCE_GENDER}",
+            user.gender
+        )
+        await self.redis.set(
+            f"{StreamType.USER}:{user.telegram_id}:{StreamType.PREFERENCE_SEARCH_GENDER}",
+            user.search_gender
         )
 
 

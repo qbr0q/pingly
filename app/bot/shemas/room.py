@@ -3,7 +3,7 @@ from aiogram.fsm.state import State
 from aiogram.types import ReplyKeyboardMarkup
 
 
-class CharActionDTO(BaseModel):
+class ChatActionDTO(BaseModel):
     model_config = ConfigDict(arbitrary_types_allowed=True)
 
     current_user_message: str
