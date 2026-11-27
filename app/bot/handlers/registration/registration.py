@@ -4,14 +4,15 @@ from aiogram.fsm.context import FSMContext
 
 from app.bot.handlers.states import Registration
 from app.bot.handlers.registration.mapper import BTN_TO_LANG_MAP
-from app.bot.handlers.utils import show_main_menu
+from app.bot.handlers.registration.utils import show_interests_menu, \
+    show_settings_menu, get_setting_key_mapper
+from app.bot.handlers.utils import show_main_menu, update_user_data
 from app.bot.keyboards.reply_keyboards import get_keyboard_by_path, get_keyboard_by_data
 from app.core.enums.user import UserLanguage, UserGender
 from app.core.locales import Translator
+from app.core.services import room_service, queue_service
 from app.database.models import User
 from app.services.queue import queue_manager
-from .utils import process_search, show_interests_menu, \
-    show_settings_menu, get_setting_key_mapper, update_user_data, process_active_chat
 
 
 router = Router()
@@ -34,7 +35,7 @@ async def main_menu_process(message: Message, state: FSMContext,
     msg_text = message.text
 
     if msg_text == buttons.get("next"):
-        await process_search(message, state, user, i18n)
+        await queue_service.process_search(message, state, user, i18n)
     elif msg_text == buttons.get("interests"):
         await show_interests_menu(message, state, user, i18n)
     elif msg_text == buttons.get("settings"):
@@ -51,7 +52,7 @@ async def waiting_process(message: Message, state: FSMContext,
             user
         )
         await message.answer(
-            i18n.get("message.cancel_search"),
+            i18n.get("messages.cancel_search"),
             reply_markup=get_keyboard_by_path("buttons.main_menu")
         )
         await state.set_state(Registration.main_menu)
@@ -60,7 +61,7 @@ async def waiting_process(message: Message, state: FSMContext,
 @router.message(Registration.active_chat)
 async def active_chat_process(message: Message, state: FSMContext,
                               user: User, i18n: Translator):
-    await process_active_chat(
+    await room_service.process_active_chat(
         message, state, user, i18n
     )
 
@@ -79,7 +80,7 @@ async def interests_process(message: Message, state: FSMContext,
         topics = i18n.get("buttons.topics")
         btn_data = {k: v for k, v, in topics.items() if k != user_topic}
         await message.answer(
-            i18n.get("message.choose_interests"),
+            i18n.get("messages.choose_interests"),
             reply_markup=get_keyboard_by_data(
                 btn_data.values()
             )
@@ -91,10 +92,10 @@ async def interests_process(message: Message, state: FSMContext,
         buttons = i18n.get("system.search_gender")
         buttons_data = [v for k, v in buttons.items() if user.search_gender != k]
         buttons_data.append(i18n.get("buttons.back"))
-        danger = i18n.get("message.danger_gender") \
+        danger = i18n.get("messages.danger_gender") \
             if user.gender == UserGender.ANY else ""
         await message.answer(
-            i18n.get("message.choose_search_gender", danger=danger),
+            i18n.get("messages.choose_search_gender", danger=danger),
             reply_markup=get_keyboard_by_data(buttons_data)
         )
         await state.set_state(Registration.choose_interests)
@@ -123,7 +124,7 @@ async def settings_process(message: Message, state: FSMContext,
             dtn_data = [v for k, v in buttons.items() if user.gender != k]
         dtn_data.append(i18n.get("buttons.back"))
         await message.answer(
-            i18n.get(f"message.choose_{settings_key}"),
+            i18n.get(f"messages.choose_{settings_key}"),
             reply_markup=get_keyboard_by_data(
                 dtn_data
             )
@@ -156,6 +157,5 @@ async def choose_settings_process(message: Message, state: FSMContext,
         await show_settings_menu(message, state, user, i18n)
 
 
-# fixme: разбить message, button и тд для i18n в ENUM-справочники для единого источника истины
 # fixme: протестировать на случайный ввод (не по кнопкам)
-# fixme: start при активном диалоге
+# fixme: логирование

@@ -1,8 +1,6 @@
 {
-  "start": {
-    "welcome": "Hi! 👋 Welcome to Pingly!\nHere you can meet new people, chat, and find interesting people from all over the world.\nFirst, let's choose your interface language"
-  },
-  "message": {
+  "messages": {
+    "welcome": "Hi! 👋 Welcome to Pingly!\nHere you can meet new people, chat, and find interesting people from all over the world.\nFirst, let's choose your interface language",
     "main_menu": "Ready to meet someone new?\nFind a random chat partner, choose your interests, or customize your search.\n\n/info — list of available commands",
     "search_process": "Finding a chat partner 🔎\nWe're looking for someone for you. It may take a little while — you'll meet someone soon!\n\nTo cancel the search, tap the button below or send the /stop command",
     "found": "You've found a chat partner! 👋\n\nIf you'd like to meet someone else, tap \"Next\" or send /next.\nTo end the conversation, tap \"End\" or send /stop",
@@ -16,7 +14,10 @@
     "choose_search_language": "Choose the language you'd like to chat in",
     "choose_search_gender": "Choose who you'd like to chat with",
     "choose_gender": "Choose your gender",
-    "danger_gender": "\n\n⚠ You haven't specified your gender yet! This may limit the number of potential chat partners.\nYou can set your gender in Settings -> Gender or by using the /set command to get more accurate matches"
+    "danger_gender": "\n\n⚠ You haven't specified your gender yet! This may limit the number of potential chat partners.\nYou can set your gender in Settings -> Gender or by using the /set command to get more accurate matches",
+    "in_active_chat": "You're already in an active chat",
+    "profile_link": "Your chat partner shared their profile!",
+    "send_profile": "The profile has been sent!"
   },
   "buttons": {
     "main_menu": {
@@ -84,6 +85,9 @@
     },
     "back": {
       "title": "↩ Back"
+    },
+    "send_profile": {
+      "title": "Profile"
     }
   },
   "system": {

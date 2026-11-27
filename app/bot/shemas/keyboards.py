@@ -8,6 +8,6 @@ class ReplyButtonDTO(BaseModel):
 
 class InlineButtonDTO(BaseModel):
     title: str
-    data: str
+    data: str | None = None
     url: str | None = None
     style: str | None = None
