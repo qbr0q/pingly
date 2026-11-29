@@ -7,7 +7,7 @@ def get_keyboard_by_path(path):
     buttons = i18n.get(path)
 
     buttons_data = [
-        InlineButtonDTO(**button) for button in buttons
+        InlineButtonDTO(**button) for button in buttons.values()
     ]
     return get_inline_keyboard(buttons_data)
 

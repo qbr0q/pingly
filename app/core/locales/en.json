@@ -17,7 +17,8 @@
     "danger_gender": "\n\n⚠ You haven't specified your gender yet! This may limit the number of potential chat partners.\nYou can set your gender in Settings -> Gender or by using the /set command to get more accurate matches",
     "in_active_chat": "You're already in an active chat",
     "profile_link": "Your chat partner shared their profile!",
-    "send_profile": "The profile has been sent!"
+    "send_profile": "The profile has been sent!",
+    "report": "If your chat partner violated the rules or made you feel uncomfortable, you can report them"
   },
   "buttons": {
     "main_menu": {
@@ -83,6 +84,32 @@
         "title": "↩ Back"
       }
     },
+    "report": {
+      "aggression": {
+        "title": "Insults and aggression",
+        "data": "report:aggression"
+      },
+      "spam": {
+        "title": "Spam and advertising",
+        "data": "report:spam"
+      },
+      "adult_content": {
+        "title": "Inappropriate content",
+        "data": "report:adult_content"
+      },
+      "minor": {
+        "title": "Chat partner is underage",
+        "data": "report:minor"
+      },
+      "personal_data": {
+        "title": "Sharing personal information",
+        "data": "report:personal_data"
+      },
+      "other": {
+        "title": "Other",
+        "data": "report:other"
+      }
+    },
     "back": {
       "title": "↩ Back"
     },
@@ -99,7 +126,7 @@
         "title": "Women"
       },
       "any": {
-        "title": "Всех"
+        "title": "Everyone"
       }
     },
     "gender": {

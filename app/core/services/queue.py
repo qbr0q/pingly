@@ -6,6 +6,7 @@ from app.bot.handlers.utils import set_user_state
 from app.bot.keyboards import reply_keyboards
 from app.core.locales import Translator
 from app.core.enums.redis import MatchResult
+from app.core.services import room_service
 from app.database.models import User
 from app.services.queue import queue_manager
 
@@ -31,6 +32,7 @@ class QueueService:
                 await set_user_state(
                     state, Registration.active_chat, message.bot.id, chat_id
                 )
+            await room_service.save_chat(result, user)
 
 
 queue_service = QueueService()

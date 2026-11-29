@@ -4,6 +4,7 @@ from app.services.redis import redis_manager
 from app.database.models import User
 from app.core.enums.redis import StreamType, MatchResult
 from app.core.shemas.match import MatchResultDTO
+from app.core.repositories.room import chat_repo
 
 
 class RoomClient:

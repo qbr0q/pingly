@@ -1,5 +1,3 @@
 from .user import User
 from .references import RbUserStatus
-
-
-__all__ = ("User", "RbUserStatus")
+from .room import ChatRoom, RoomParticipant

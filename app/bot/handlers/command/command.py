@@ -7,7 +7,7 @@ from sqlmodel.ext.asyncio.session import AsyncSession
 from app.bot.keyboards.reply_keyboards import langs_buttons
 from app.bot.handlers.states import Registration
 from app.core.locales import Translator
-from app.core.services import user_service
+from app.core.repositories import user_repository
 from app.core.services import queue_service, room_service
 from app.database.models import User
 from app.bot.handlers.utils import show_main_menu
@@ -22,7 +22,7 @@ router = Router()
 async def start(message: Message, state: FSMContext,
                 session: AsyncSession, user: User, i18n: Translator):
     if not user:
-        user = user_service.create_user(message.from_user)
+        user = user_repository.create_user(message.from_user)
         session.add(user)
         await message.answer(
             i18n.get("messages.welcome"),

@@ -1,7 +1,7 @@
 from app.database.models import User
 
 
-class UserService:
+class UserRepository:
     @staticmethod
     def create_user(telegram_user):
         new_user = User(
@@ -12,4 +12,4 @@ class UserService:
         return new_user
 
 
-user_service = UserService()
+user_repository = UserRepository()
