@@ -8,8 +8,7 @@ class StreamType(StrEnum):
     ACTIVE = "active_users"
     QUEUED_SET = "set"
 
-    PREFERENCE_GENDER = "gender"
-    PREFERENCE_SEARCH_GENDER = "search_gender"
+    PREFERENCE = "preference"
 
 
 class MatchResult(StrEnum):

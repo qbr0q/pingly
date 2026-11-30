@@ -132,14 +132,20 @@ class QueueClient:
         )
 
     async def throw_user_preference(self, user):
-        await self.redis.set(
-            f"{StreamType.USER}:{user.telegram_id}:{StreamType.PREFERENCE_GENDER}",
-            user.gender
+        payload = self._get_preference_payload(user)
+
+        await self.redis.hset(
+            f"{StreamType.USER}:{user.telegram_id}:{StreamType.PREFERENCE}",
+            mapping=payload
         )
-        await self.redis.set(
-            f"{StreamType.USER}:{user.telegram_id}:{StreamType.PREFERENCE_SEARCH_GENDER}",
-            user.search_gender
-        )
+
+    @staticmethod
+    def _get_preference_payload(user):
+        return {
+            "gender": user.gender,
+            "search_gender": user.search_gender,
+            "interface_language": user.interface_language,
+        }
 
 
 queue_manager = QueueClient()

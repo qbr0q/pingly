@@ -58,14 +58,19 @@ for i = 1, queue_length do
 
     -- Проверяем пол кандидата
     else
+        local preference_key =
+            'user:' .. partner_id .. ':preference'
+
         local partner_gender = redis.call(
-            'GET',
-            'user:' .. partner_id .. ':gender'
+            'HGET',
+            preference_key,
+            'gender'
         ) or ""
 
         local partner_search_gender = redis.call(
-            'GET',
-            'user:' .. partner_id .. ':search_gender'
+            'HGET',
+            preference_key,
+            'search_gender'
         ) or ""
 
         -- Если данные о поле отсутствуют,
@@ -94,6 +99,7 @@ for i = 1, queue_length do
     end
 end
 
+-- Подходящего собеседника не нашли
 redis.call('RPUSH', queue_key, user_id)
 redis.call('SADD', queued_key, user_id)
 
