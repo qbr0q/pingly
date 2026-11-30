@@ -18,7 +18,11 @@
     "in_active_chat": "You're already in an active chat",
     "profile_link": "Your chat partner shared their profile!",
     "send_profile": "The profile has been sent!",
-    "report": "If your chat partner violated the rules or made you feel uncomfortable, you can report them"
+    "report": {
+      "base": "If your chat partner violated the rules or made you feel uncomfortable, you can report them",
+      "success": "Complaint sent",
+      "reason": "Reason for complaint"
+    }
   },
   "buttons": {
     "main_menu": {

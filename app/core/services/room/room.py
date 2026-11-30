@@ -6,14 +6,14 @@ from aiogram.fsm.context import FSMContext
 from app.bot.handlers.command.utils import get_button_command_map
 from app.bot.handlers.states import Registration
 from app.bot.handlers.utils import set_user_state
-from app.bot.keyboards import inline_keyboards
+from app.bot.shemas.room import ChatActionDTO
 from app.core.shemas.match import MatchResultDTO
 from app.core.shemas.chat import ActivChatResponseDTO
 from app.core.services.base import BaseService
 from app.core.repositories.room import chat_repo
 from app.services.queue import queue_manager
 from app.services.room import room_manager
-from .utils import get_action_config
+from .utils import get_action_config, get_report_keyboard
 
 
 class RoomService(BaseService):
@@ -28,17 +28,16 @@ class RoomService(BaseService):
         for chat_id in active_chat_response.receiver_ids:
             await message.bot.send_message(
                 chat_id=chat_id,
-                text=active_chat_response.receiver_message,
+                text=active_chat_response.action_config.partner_message,
                 reply_markup=active_chat_response.action_config.partner_markup
-                if active_chat_response.action_config else None,
             )
         if active_chat_response.action_config.is_chat_finish:
             for chat_id in active_chat_response.receiver_ids | {user.telegram_id}:
                 await message.bot.send_message(
                     chat_id=chat_id,
-                    text=i18n.get("messages.report"),
-                    reply_markup=inline_keyboards.get_keyboard_by_path(
-                        "buttons.report"
+                    text=i18n.get("messages.report.base"),
+                    reply_markup=get_report_keyboard(
+                        i18n, active_chat_response.room_id
                     )
                 )
             await self.close_chat(active_chat_response.room_id)
@@ -60,7 +59,6 @@ class RoomService(BaseService):
             action_config = btn_to_msg_map.get(
                 msg_value
             )
-            receiver_message = action_config.partner_message
             if action_config.is_chat_finish:
                 room_id = await queue_manager.get_user_room_id(user.telegram_id)
                 await self.leave_chat(
@@ -74,13 +72,11 @@ class RoomService(BaseService):
                 reply_markup=action_config.current_user_markup
             )
         else:
-            receiver_message = msg_value
-            action_config = None
+            action_config = ChatActionDTO(partner_message=msg_value)
 
         return ActivChatResponseDTO(
             action_config=action_config,
             receiver_ids=receiver_ids,
-            receiver_message=receiver_message,
             room_id=room_id
         )
 

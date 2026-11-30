@@ -1,10 +1,11 @@
-from pydantic import BaseModel
-from app.bot.shemas.room import ChatActionDTO
 import uuid
+
+from pydantic import BaseModel, Field
+
+from app.bot.shemas.room import ChatActionDTO
 
 
 class ActivChatResponseDTO(BaseModel):
-    action_config: ChatActionDTO
     receiver_ids: set[int]
-    receiver_message: str
+    action_config: ChatActionDTO
     room_id: uuid.UUID | None
