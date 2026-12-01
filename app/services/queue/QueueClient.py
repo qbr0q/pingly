@@ -102,12 +102,6 @@ class QueueClient:
         await self.remove_from_active(u_id)
         await self.del_user_mapping_room(u_id)
 
-        return await self.cleanup_room(room_key)
-
-    async def cleanup_room(self, room_key):
-        if await self.redis.scard(room_key) <= 1:
-            return await self.redis.spop(room_key)
-
     async def remove_from_room(self, u_id, room_key):
         await self.redis.srem(
             room_key, u_id
@@ -146,6 +140,12 @@ class QueueClient:
             "search_gender": user.search_gender,
             "interface_language": user.interface_language,
         }
+
+    async def get_user_preferences(self, u_id):
+        user_preferences = await self.redis.hgetall(
+            f"{StreamType.USER}:{u_id}:{StreamType.PREFERENCE}"
+        )
+        return user_preferences
 
 
 queue_manager = QueueClient()

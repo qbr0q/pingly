@@ -47,6 +47,9 @@
       },
       "stop": {
         "title": "✖ End chat"
+      },
+      "profile": {
+        "title": "Share an account"
       }
     },
     "interests": {

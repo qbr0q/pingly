@@ -6,9 +6,13 @@ from app.core import settings
 
 
 class Translator:
-    def __init__(self, locales_dir: Path, lang: str = "en"):
+    def __init__(
+            self,
+            locales_dir: str = settings.paths.locales,
+            lang: str = "en"
+    ):
         self._lang = lang
-        self._locales_dir = locales_dir
+        self._locales_dir = Path(locales_dir)
         self._cache: dict[str, dict[str, Any]] = {}
         self.load_locales()
 
@@ -23,17 +27,23 @@ class Translator:
                 self._cache[lang_code] = json.load(f)
         print(f"🌍 Загружены локализации для языков: {list(self._cache.keys())}")
 
-    def _get_lang_data(self):
+    def _get_lang_data(self, lang: str | None = None):
+        lang = lang or self._lang
+
         return self._cache.get(
-            self._lang, self._cache.get("en", {})
+            lang, self._cache.get("en", {})
         )
 
-    def get(self, key: str, only_title=False, only_title_reverse=False,
-            **kwargs: Any) -> str | dict[str, str]:
-        """
-        Достает текст из кэша по точечной нотации и подставляет аргументы.
-        """
-        lang_data = self._get_lang_data()
+    def get(
+            self,
+            key: str,
+            only_title=False,
+            only_title_reverse=False,
+            lang: str | None = None,
+            **kwargs: Any,
+    ) -> str | dict[str, str]:
+        lang_data = self._get_lang_data(lang)
+
         keys = key.split(".")
         val = lang_data
 
@@ -60,5 +70,4 @@ class Translator:
         return val
 
 
-LOCALES_PATH = Path(settings.paths.locales)
-i18n = Translator(LOCALES_PATH)
+i18n = Translator(settings.paths.locales)

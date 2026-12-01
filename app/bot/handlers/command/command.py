@@ -8,7 +8,6 @@ from app.bot.keyboards.reply_keyboards import langs_buttons
 from app.bot.handlers.states import Registration
 from app.core.locales import Translator
 from app.core.repositories import user_repository
-from app.core.services import queue_service, room_service
 from app.database.models import User
 from app.bot.handlers.utils import show_main_menu
 from app.services.queue import queue_manager

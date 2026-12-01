@@ -4,8 +4,8 @@ from app.core.enums.user import UserLanguage
 from app.core.locales import i18n
 
 
-def get_keyboard_by_path(path):
-    buttons = i18n.get(path)
+def get_keyboard_by_path(path, lang=None):
+    buttons = i18n.get(path, lang=lang)
 
     buttons_data = [
         ReplyButtonDTO(**button) for button in buttons.values()

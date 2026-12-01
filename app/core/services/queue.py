@@ -6,9 +6,10 @@ from app.bot.handlers.utils import set_user_state
 from app.bot.keyboards import reply_keyboards
 from app.core.locales import Translator
 from app.core.enums.redis import MatchResult
-from app.core.services import room_service
 from app.database.models import User
 from app.services.queue import queue_manager
+from app.services.room import room_manager
+from app.services.user import user_client
 
 
 class QueueService:
@@ -25,14 +26,19 @@ class QueueService:
         result = await queue_manager.process_search(user)
         if result.status == MatchResult.MATCHED:
             for chat_id in result.user_ids:
+                receive_lang = await user_client.get_user_preference(
+                    chat_id, "interface_language"
+                )
                 await message.bot.send_message(
-                    chat_id=chat_id, text=i18n.get("messages.found"),
-                    reply_markup=reply_keyboards.get_keyboard_by_path("buttons.active_chat")
+                    chat_id=chat_id, text=i18n.get("messages.found", lang=receive_lang),
+                    reply_markup=reply_keyboards.get_keyboard_by_path(
+                        "buttons.active_chat", lang=receive_lang
+                    )
                 )
                 await set_user_state(
                     state, Registration.active_chat, message.bot.id, chat_id
                 )
-            await room_service.save_chat(result, user)
+            await room_manager.save_chat(result, user)
 
 
 queue_service = QueueService()

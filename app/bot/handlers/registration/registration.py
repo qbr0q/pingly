@@ -10,7 +10,8 @@ from app.bot.handlers.utils import show_main_menu, update_user_data
 from app.bot.keyboards.reply_keyboards import get_keyboard_by_path, get_keyboard_by_data
 from app.core.enums.user import UserLanguage, UserGender
 from app.core.locales import Translator
-from app.core.services import room_service, queue_service
+from app.core.services.room import room_service
+from app.core.services.queue import queue_service
 from app.database.models import User
 from app.services.queue import queue_manager
 
