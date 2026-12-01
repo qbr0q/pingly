@@ -8,10 +8,9 @@ from app.bot.keyboards.reply_keyboards import langs_buttons
 from app.bot.handlers.states import Registration
 from app.core.locales import Translator
 from app.core.repositories import user_repository
+from app.core.services.queue import queue_service
 from app.database.models import User
 from app.bot.handlers.utils import show_main_menu
-from app.services.queue import queue_manager
-from app.services.room import room_manager
 
 
 router = Router()
@@ -39,42 +38,18 @@ async def start(message: Message, state: FSMContext,
     await show_main_menu(message, state, user, i18n)
 
 
-@router.message(Command("next"))
+@router.message(Command("next"), Registration.main_menu)
 async def process_next(message: Message, state: FSMContext,
                        user: User, i18n: Translator):
     msg_text = message.text
 
-    current_state = await state.get_state()
-    if current_state == Registration.main_menu:
-        await queue_service.process_search(message, state, user, i18n)
-    else:
-        is_active_user = await queue_manager.is_user_active(user.telegram_id)
-        if is_active_user:
-            await room_service.process_active_chat(message, state, user, i18n)
+    await queue_service.process_search(message, state, user, i18n)
 
 
-@router.message(Command("stop"))
+@router.message(Command("stop"), Registration.waiting)
 async def process_stop(message: Message, state: FSMContext,
                        user: User, i18n: Translator):
-    current_state = await state.get_state()
-    if current_state == Registration.waiting:
-        await show_main_menu(message, state, user, i18n)
-    is_active_user = await queue_manager.is_user_active(user.telegram_id)
-    if is_active_user:
-        await room_service.process_active_chat(message, state, user, i18n)
-
-
-@router.message(Command("profile"), Registration.active_chat)
-async def process_profile(message: Message, state: FSMContext,
-                          user: User, i18n: Translator):
-    receiver_ids = await room_manager.get_receiver_ids(str(user.telegram_id))
-    profile_config = room_service.get_profile_config(user, i18n)
-
-    for u_id in receiver_ids:
-        await message.bot.send_message(
-            chat_id=u_id, text=profile_config.partner_message,
-            reply_markup=profile_config.partner_markup
-        )
+    await show_main_menu(message, state, user, i18n)
 
 
 @router.message(Command("set"))

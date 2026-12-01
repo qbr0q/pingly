@@ -26,7 +26,7 @@ class RoomService(BaseService):
         action = get_chat_action(msg_value, i18n)
 
         if action:
-            await self.process_command_message(
+            await self.handle_chat_action(
                 message,
                 action,
                 state,
@@ -35,12 +35,12 @@ class RoomService(BaseService):
                 i18n,
             )
         else:
-            await self.process_common_message(
+            await self.forward_chat_message(
                 message,
                 receiver_ids,
             )
 
-    async def process_command_message(
+    async def handle_chat_action(
             self,
             message,
             action,
@@ -92,7 +92,7 @@ class RoomService(BaseService):
             await queue_service.process_search(message, state, user, i18n)
 
     @staticmethod
-    async def process_common_message(message, receiver_ids):
+    async def forward_chat_message(message, receiver_ids):
         for chat_id in receiver_ids:
             await message.bot.send_message(
                 chat_id=chat_id,
