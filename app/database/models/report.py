@@ -4,6 +4,8 @@ from uuid import UUID
 from sqlalchemy import BigInteger, Column, DateTime, String, func
 from sqlmodel import Field, SQLModel
 
+from app.core.enums.report import ReportStatus
+
 
 class Report(SQLModel, table=True):
     __tablename__ = "report"
@@ -32,6 +34,6 @@ class Report(SQLModel, table=True):
         max_length=32,
     )
     status: str = Field(
-        default="pending",
+        default=ReportStatus.PENDING,
         max_length=16,
     )

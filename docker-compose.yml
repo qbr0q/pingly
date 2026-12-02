@@ -19,6 +19,32 @@ services:
     restart: always
     ports:
       - "6380:6379"
+  worker:
+    build:
+      context: .
+      dockerfile: app/taskiq/Dockerfile
+    environment:
+      - TZ=Europe/Moscow
+      - PYTHONUNBUFFERED=1
+    container_name: taskiq_worker
+    command: taskiq worker app.taskiq.main:broker
+    depends_on:
+      - redis
+      - db
+    env_file: .env
+  scheduler:
+    build:
+      context: .
+      dockerfile: app/taskiq/Dockerfile
+    environment:
+      - TZ=Europe/Moscow
+      - PYTHONUNBUFFERED=1
+    container_name: taskiq_scheduler
+    command: taskiq scheduler app.taskiq.main:scheduler
+    depends_on:
+      - redis
+      - db
+    env_file: .env
 
 volumes:
   pingy_data:

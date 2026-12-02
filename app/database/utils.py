@@ -12,3 +12,8 @@ async def get_session():
         except Exception:
             await session.rollback()
             raise
+
+
+async def get_session_dependency():
+    async with get_session() as session:
+        yield session
