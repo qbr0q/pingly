@@ -4,7 +4,7 @@ from uuid import UUID
 from sqlalchemy import BigInteger, Column, DateTime, String, func
 from sqlmodel import Field, SQLModel
 
-from app.core.enums.report import ReportStatus
+from app.core.enums.report import ReportStatus, RestrictionType
 
 
 class Report(SQLModel, table=True):
@@ -13,9 +13,16 @@ class Report(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     created_at: datetime = Field(
         sa_column=Column(
-            DateTime(timezone=True),
+            DateTime(),
             server_default=func.now(),
             nullable=False,
+        )
+    )
+    decision_at: datetime | None = Field(
+        default=None,
+        sa_column=Column(
+            DateTime(),
+            nullable=True,
         )
     )
     room_id: UUID = Field(
@@ -36,4 +43,51 @@ class Report(SQLModel, table=True):
     status: str = Field(
         default=ReportStatus.PENDING,
         max_length=16,
+    )
+
+
+class UserRestriction(SQLModel, table=True):
+    __tablename__ = "user_restriction"
+
+    id: int | None = Field(
+        default=None,
+        primary_key=True,
+    )
+    created_at: datetime = Field(
+        sa_column=Column(
+            DateTime(),
+            server_default=func.now(),
+            nullable=False,
+        )
+    )
+    user_id: int = Field(
+        sa_type=BigInteger,
+        index=True,
+    )
+    restriction_type: str = Field(
+        default=RestrictionType.SEARCH,
+        max_length=32,
+    )
+    reason_code: str = Field(
+        foreign_key="rb_restriction_reason.code",
+        max_length=32,
+    )
+    source_report_id: int | None = Field(
+        default=None,
+        foreign_key="report.id",
+        index=True,
+    )
+    expires_at: datetime | None = Field(
+        default=None,
+        sa_column=Column(
+            DateTime(),
+            nullable=True,
+        )
+    )
+    revoked_at: datetime | None = Field(
+        default=None,
+        sa_column=Column(
+            DateTime(),
+            nullable=True,
+        )
     )

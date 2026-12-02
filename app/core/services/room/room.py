@@ -94,9 +94,10 @@ class RoomService(BaseService):
     @staticmethod
     async def forward_chat_message(message, receiver_ids):
         for chat_id in receiver_ids:
-            await message.bot.send_message(
+            await message.bot.copy_message(
                 chat_id=chat_id,
-                text=message.text
+                from_chat_id=message.chat.id,
+                message_id=message.message_id,
             )
 
     @staticmethod
