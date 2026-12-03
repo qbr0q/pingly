@@ -33,11 +33,3 @@ def get_system_map(i18n):
     system_languages = {i.value: i.name.lower() for i in UserLanguage}
     main_mapper = system_topics | system_search_gender | system_gender | system_languages
     return main_mapper
-
-
-def update_user_data(user, i18n, value, field):
-    system_map = get_system_map(i18n)
-    if value in system_map:
-        setattr(
-            user, field, system_map.get(value)
-        )

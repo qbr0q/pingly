@@ -22,5 +22,9 @@ class RbUserStatus(BaseReference, table=True):
     __tablename__ = "rb_user_status"
 
 
-class RestrictionReason(BaseReference, table=True):
+class RbRestrictionReason(BaseReference, table=True):
     __tablename__ = "rb_restriction_reason"
+
+
+class RbReportReason(BaseReference, table=True):
+    __tablename__ = "rb_report_reason"

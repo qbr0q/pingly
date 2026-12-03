@@ -22,6 +22,10 @@
       "base": "If your chat partner violated the rules or made you feel uncomfortable, you can report them",
       "success": "Complaint sent",
       "reason": "Reason for complaint"
+    },
+    "restriction": {
+      "received": "You have received a temporary restriction.\n\nReason: {reason}\nThe restriction is active until: {expires_at}",
+      "active": "You cannot start searching because you have an active restriction.\n\nReason: {reason}\nThe restriction expires at: {expires_at}"
     }
   },
   "buttons": {

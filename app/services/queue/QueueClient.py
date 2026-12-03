@@ -141,11 +141,24 @@ class QueueClient:
             "interface_language": user.interface_language,
         }
 
+    @staticmethod
+    def _get_preference_key(u_id):
+        return f"{StreamType.USER}:{u_id}:{StreamType.PREFERENCE}"
+
     async def get_user_preferences(self, u_id):
+        preference_key = self._get_preference_key(u_id)
         user_preferences = await self.redis.hgetall(
-            f"{StreamType.USER}:{u_id}:{StreamType.PREFERENCE}"
+            preference_key
         )
         return user_preferences
+
+    async def update_user_preference(self, user_id: int, field: str, value):
+        preference_key = self._get_preference_key(user_id)
+        await self.redis.hset(
+            preference_key,
+            field,
+            value,
+        )
 
 
 queue_manager = QueueClient()

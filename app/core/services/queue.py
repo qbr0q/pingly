@@ -6,6 +6,10 @@ from app.bot.handlers.utils import set_user_state
 from app.bot.keyboards import reply_keyboards
 from app.core.locales import Translator
 from app.core.enums.redis import MatchResult
+from app.core.enums.report import RestrictionMessageType
+from app.core.services.moderation import moderation_service
+from app.core.services.moderation.utils import send_restriction_message
+from app.core.shemas.report import RestrictionMessageDTO
 from app.database.models import User
 from app.services.queue import queue_manager
 from app.services.room import room_manager
@@ -16,6 +20,19 @@ class QueueService:
     @staticmethod
     async def process_search(message: Message, state: FSMContext,
                              user: User, i18n: Translator):
+        active_restriction = await moderation_service.has_user_restriction(
+            user.telegram_id
+        )
+        if active_restriction:
+            message_data = RestrictionMessageDTO(
+                bot=message.bot,
+                user_id=user.telegram_id,
+                expires_at=active_restriction.expires_at,
+                reason_code=active_restriction.report_reason_code,
+                message_type=RestrictionMessageType.ACTIVE
+            )
+            await send_restriction_message(message_data)
+            return
         await message.answer(
             i18n.get("messages.search_process"),
             reply_markup=reply_keyboards.get_keyboard_by_path("buttons.waiting")

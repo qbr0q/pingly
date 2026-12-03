@@ -37,8 +37,9 @@ class Report(SQLModel, table=True):
         sa_type=BigInteger,
         index=True,
     )
-    reason: str = Field(
+    reason_code: str = Field(
         max_length=32,
+        foreign_key="rb_report_reason.code",
     )
     status: str = Field(
         default=ReportStatus.PENDING,
@@ -68,8 +69,12 @@ class UserRestriction(SQLModel, table=True):
         default=RestrictionType.SEARCH,
         max_length=32,
     )
-    reason_code: str = Field(
+    restriction_reason_code: str = Field(
         foreign_key="rb_restriction_reason.code",
+        max_length=32,
+    )
+    report_reason_code: str = Field(
+        foreign_key="rb_report_reason.code",
         max_length=32,
     )
     source_report_id: int | None = Field(

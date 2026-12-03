@@ -11,5 +11,10 @@ class RestrictionType(StrEnum):
     SEARCH = "search"
 
 
-class RestrictionReason(StrEnum):
+class RestrictionReasonCode(StrEnum):
     AUTO_MANY_REPORTS = "auto_many_reports"
+
+
+class RestrictionMessageType(StrEnum):
+    RECEIVED = "received"
+    ACTIVE = "active"

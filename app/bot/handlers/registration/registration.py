@@ -6,7 +6,7 @@ from app.bot.handlers.states import Registration
 from app.bot.handlers.registration.mapper import BTN_TO_LANG_MAP
 from app.bot.handlers.registration.utils import show_interests_menu, \
     show_settings_menu, get_setting_key_mapper
-from app.bot.handlers.utils import show_main_menu, update_user_data
+from app.bot.handlers.utils import show_main_menu
 from app.bot.keyboards.reply_keyboards import get_keyboard_by_path, get_keyboard_by_data
 from app.core.enums.user import UserLanguage, UserGender
 from app.core.locales import Translator
@@ -14,6 +14,7 @@ from app.core.services.room import room_service
 from app.core.services.queue import queue_service
 from app.database.models import User
 from app.services.queue import queue_manager
+from app.services.user import user_client
 
 
 router = Router()
@@ -141,7 +142,9 @@ async def choose_interests_process(message: Message, state: FSMContext,
         await show_interests_menu(message, state, user, i18n)
     else:
         current_setting_key = await state.get_value("current_setting_key")
-        update_user_data(user, i18n, message.text, current_setting_key)
+        await user_client.update_user_data(
+            user, i18n, message.text, current_setting_key
+        )
         await show_interests_menu(message, state, user, i18n)
 
 
@@ -152,7 +155,9 @@ async def choose_settings_process(message: Message, state: FSMContext,
         await show_settings_menu(message, state, user, i18n)
     else:
         current_setting_key = await state.get_value("current_setting_key")
-        update_user_data(user, i18n, message.text, current_setting_key)
+        await user_client.update_user_data(
+            user, i18n, message.text, current_setting_key
+        )
 
         i18n.force_set_lang(user.interface_language)
         await show_settings_menu(message, state, user, i18n)
