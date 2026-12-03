@@ -31,7 +31,7 @@ class RoomClient(BaseService):
 
     async def _get_other_members(self, room_id, current_user_id):
         all_members = await self.redis.smembers(f"{StreamType.ROOM}:{room_id}")
-        return all_members - {current_user_id}
+        return all_members - {str(current_user_id)}
 
     async def get_receiver_ids(self, current_user_id):
         room_id = await self._get_user_room_id(current_user_id)

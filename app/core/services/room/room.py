@@ -8,7 +8,8 @@ from app.core.repositories.room import chat_repo
 from app.services.queue import queue_manager
 from app.services.room import room_manager
 from app.services.user import user_client
-from .utils import get_action_config, get_report_keyboard, get_chat_action
+from .utils import get_action_config, get_report_keyboard, \
+    get_chat_action, get_profile_config
 
 
 class RoomService(BaseService):
@@ -53,6 +54,17 @@ class RoomService(BaseService):
         is_finish = False
         room_id = None
 
+        if action == "profile":
+            chat_action = get_profile_config(
+                i18n
+            )
+            await bot.send_message(
+                chat_id=user.telegram_id,
+                text=chat_action.text,
+                reply_markup=chat_action.markup,
+            )
+            return
+
         for chat_id in receiver_ids | {user.telegram_id}:
             is_host = chat_id == user.telegram_id
             receive_lang = await user_client.get_user_preference(
@@ -60,7 +72,6 @@ class RoomService(BaseService):
                 "interface_language",
             )
             action_config = get_action_config(
-                user,
                 i18n,
                 is_host,
                 receive_lang,
