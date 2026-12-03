@@ -1,5 +1,5 @@
 from app.services.queue import queue_manager
-from app.bot.handlers.utils import get_system_map
+from .utils import get_system_map
 
 
 class UserClient:

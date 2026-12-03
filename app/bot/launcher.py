@@ -5,6 +5,7 @@ from app.bot.handlers import routers
 from app.core import config
 from app.core.utils import DataTransfer
 from app.core.middlewares import *
+from app.core.logger import setup_logging
 from app.database import SessionLocal
 from app.proxy import ProxyClient
 
@@ -18,6 +19,7 @@ def include_middleware(dp):
     dp.update.middleware(DbSessionMiddleware(session_pool=SessionLocal))
     dp.update.middleware(UserRegistrationMiddleware())
     dp.update.middleware(TranslateMiddleware())
+    dp.errors.outer_middleware(ErrorLoggingMiddleware())
 
 
 async def setup_app():
@@ -28,6 +30,7 @@ async def setup_app():
 
     include_routers(dp)
     include_middleware(dp)
+    setup_logging()
 
     return DataTransfer(
         bot=bot,
