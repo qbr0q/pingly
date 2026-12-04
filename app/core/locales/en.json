@@ -1,40 +1,41 @@
 {
   "messages": {
-    "welcome": "Hi! 👋 Welcome to Pingly!\nHere you can meet new people, chat, and find interesting people from all over the world.\nFirst, let's choose your interface language",
-    "main_menu": "Ready to meet someone new?\nFind a random chat partner, choose your interests, or customize your search.\n\n/info — list of available commands",
-    "search_process": "Finding a chat partner 🔎\nWe're looking for someone for you. It may take a little while — you'll meet someone soon!\n\nTo cancel the search, tap the button below or send the /stop command",
-    "found": "You've found a chat partner! 👋\n\nIf you'd like to meet someone else, tap \"Next\" or send /next.\nTo end the conversation, tap \"End\" or send /stop",
-    "cancel_search": "Search cancelled ✖\n\nWhenever you're ready, we'll find someone for you! 👋",
-    "stop": "Chat ended 👋\n\nYou've ended the conversation. Thanks for spending this time with Pingly!",
-    "partner_stop": "Your chat partner ended the conversation 👋\n\nYour conversation has come to an end. Would you like to find someone else?",
-    "interests": "❤ Customize your search\nChoose conversation topics and your preferred chat partner's gender.\n\nCurrent preferences:\nTopic: {search_topic}\nChat partner's gender: {search_gender}",
-    "settings": "⚙ Make Pingly yours\n\nCurrent settings:\nYour gender: {gender}\nInterface language: {interface_language}\nChat language: {search_language}",
-    "choose_interests": "Choose the topics you're interested in",
-    "choose_interface_language": "Choose Pingly's interface language",
-    "choose_search_language": "Choose the language you'd like to chat in",
-    "choose_search_gender": "Choose who you'd like to chat with",
-    "choose_gender": "Choose your gender",
-    "danger_gender": "\n\n⚠ You haven't specified your gender yet! This may limit the number of potential chat partners.\nYou can set your gender in Settings -> Gender or by using the /set command to get more accurate matches",
-    "in_active_chat": "You're already in an active chat",
+    "welcome": "Hi! 👋 Welcome to Pingly.\n\nMeet new people, chat, and find interesting folks from all over the world. First, pick your interface language",
+    "main_menu": "Ready to meet someone new?\n\nFind a random chat partner, pick your interests, or customize your search.\n\n/info — list of available commands",
+    "search_process": "Finding a chat partner 🔎\n\nWe're looking for someone for you — it might take a moment. To cancel, tap the button below or send /stop",
+    "found": "You found a chat partner! 👋\n\nTap \"Next\" or send /next to switch. Tap \"End\" or send /stop to wrap up the chat",
+    "cancel_search": "Search canceled ✖\n\nWhenever you're ready, start a new search",
+    "stop": "Chat ended 👋\n\nThanks for hanging out on Pingly!",
+    "partner_stop": "Your chat partner ended the chat 👋\n\nThat's a wrap. Want to find someone else?",
+    "interests": "❤ Customize your search\n\nPick conversation topics and your preferred chat partner's gender.\n\nCurrent interests:\nTopic: {search_topic}\nChat partner's gender: {search_gender}",
+    "settings": "⚙ Pingly settings\n\nCurrent settings:\nYour gender: {gender}\nInterface language: {interface_language}\nChat language: {search_language}",
+    "choose_interests": "Pick the topics you're into",
+    "choose_interface_language": "Pick your interface language",
+    "choose_search_language": "Pick your chat language",
+    "choose_search_gender": "Pick who you want to chat with{danger}",
+    "choose_gender": "Pick your gender",
+    "danger_gender": "\n\n⚠ You haven't set your gender yet — that might limit your matches.\n\nSet it in Settings -> Gender or via /set for better matching",
+    "in_active_chat": "You're already in an active chat 💬",
     "profile": {
-      "want_to_send": "Do you really want to share your profile with someone you're talking to?",
-      "profile_link": "Your chat partner shared their profile!",
-      "send_profile": "The profile has been sent!"
+      "want_to_send": "Sure you want to share your profile with your chat partner? 👤",
+      "profile_link": "Your chat partner shared their profile! 👤",
+      "send_profile": "Profile sent! ✅"
     },
     "report": {
-      "base": "If your chat partner violated the rules or made you feel uncomfortable, you can report them",
-      "success": "Complaint sent",
-      "reason": "Reason for complaint"
+      "base": "If your chat partner broke the rules or made you uncomfortable, send a report 🚩",
+      "success": "Report sent ✅",
+      "reason": "Pick a reason for the report"
     },
     "restriction": {
-      "received": "You have received a temporary restriction.\n\nReason: {reason}\nThe restriction is active until: {expires_at}",
-      "active": "You cannot start searching because you have an active restriction.\n\nReason: {reason}\nThe restriction expires at: {expires_at}"
+      "received": "You got a temporary restriction ⏳\n\nReason: {reason}\nActive until: {expires_at}",
+      "active": "You can't start a search right now due to an active restriction ⏳\n\nReason: {reason}\nExpires: {expires_at}"
     },
     "terms": {
-      "must_accept": "To use Pingly, you must accept the terms of use",
-      "must_accept_callback": "You must first accept the terms of use",
-      "success": "The terms are accepted!"
-    }
+      "must_accept": "To use Pingly, accept the terms of use 📄",
+      "must_accept_callback": "Accept the terms of use first",
+      "success": "Terms accepted! ✅"
+    },
+    "info": "ℹ Available commands\n\nControl the search and communication using commands or buttons — choose what is more convenient!\n\n/next — find someone to talk to. If you're already chatting, switch to the next one. If you are in the main menu, start the search.\n\n/stop — end the dialog or cancel the search.\n\n/set — configure interests and search parameters.\n\nAll these actions are also available through the buttons in the Pingly menu."
   },
   "buttons": {
     "main_menu": {
@@ -58,10 +59,10 @@
         "title": "⏭ Next"
       },
       "stop": {
-        "title": "✖ End chat"
+        "title": "✖ End"
       },
       "profile": {
-        "title": "Share an account"
+        "title": "👤 Share profile"
       }
     },
     "interests": {
@@ -83,7 +84,7 @@
         "title": "💻 IT"
       },
       "crypto": {
-        "title": "\uD83D\uDCB9 Crypto"
+        "title": "📉 Crypto"
       },
       "back": {
         "title": "↩ Back"
@@ -105,27 +106,27 @@
     },
     "report": {
       "aggression": {
-        "title": "Insults and aggression",
+        "title": "😡 Insults and aggression",
         "data": "report:aggression"
       },
       "spam": {
-        "title": "Spam and advertising",
+        "title": "📢 Spam and ads",
         "data": "report:spam"
       },
       "adult_content": {
-        "title": "Inappropriate content",
+        "title": "🔞 Inappropriate content",
         "data": "report:adult_content"
       },
       "minor": {
-        "title": "Chat partner is underage",
+        "title": "⚠ Chat partner is underage",
         "data": "report:minor"
       },
       "personal_data": {
-        "title": "Sharing personal information",
+        "title": "🔒 Sharing personal data",
         "data": "report:personal_data"
       },
       "other": {
-        "title": "Other",
+        "title": "📝 Other",
         "data": "report:other"
       }
     },
@@ -133,7 +134,7 @@
       "title": "↩ Back"
     },
     "send_profile": {
-      "title": "Profile"
+      "title": "👤 Profile"
     }
   },
   "system": {
@@ -150,13 +151,13 @@
     },
     "gender": {
       "m": {
-        "title": "Men"
+        "title": "Male"
       },
       "f": {
-        "title": "Women"
+        "title": "Female"
       },
       "any": {
-        "title": "Not selected"
+        "title": "Not set"
       }
     },
     "buttons": {
@@ -168,11 +169,11 @@
       },
       "terms": {
         "confirm": {
-          "title": "I agree",
+          "title": "✅ I agree",
           "data": "terms:accept"
         },
         "terms_url": {
-          "title": "Terms of Use",
+          "title": "📄 Terms of Use",
           "url": "https://telegra.ph/Pingly--Terms-of-Use-12-04"
         }
       }

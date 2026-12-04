@@ -52,6 +52,13 @@ async def process_stop(message: Message, state: FSMContext,
     await show_main_menu(message, state, user, i18n)
 
 
+@router.message(Command("info"))
+async def process_info(message: Message, i18n: Translator):
+    await message.answer(
+        i18n.get("messages.info")
+    )
+
+
 @router.message(Command("set"))
 async def process_set(message: Message, state: FSMContext,
                       user: User, i18n: Translator):

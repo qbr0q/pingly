@@ -29,7 +29,7 @@ def get_action_config(
 
     next_config = ChatActionDTO(
         text=msg_stop if is_host else msg_partner_stop,
-        state=Registration.waiting,
+        state=Registration.waiting if is_host else Registration.main_menu,
         markup=reply_keyboards.get_keyboard_by_path(
             "buttons.waiting",
             lang=lang,
