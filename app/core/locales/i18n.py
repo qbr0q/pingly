@@ -9,7 +9,7 @@ class Translator:
     def __init__(
             self,
             locales_dir: str = settings.paths.locales,
-            lang: str = "en"
+            lang: str = "ru"
     ):
         self._lang = lang
         self._locales_dir = Path(locales_dir)

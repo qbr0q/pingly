@@ -29,6 +29,11 @@
     "restriction": {
       "received": "Вы получили временное ограничение.\n\nПричина: {reason}\nОграничение действует до: {expires_at}",
       "active": "Вы не можете начать поиск из-за действующего ограничения.\n\nПричина: {reason}\nОграничение истекает: {expires_at}"
+    },
+    "terms": {
+      "must_accept": "Чтобы пользоваться Pingly, необходимо принять условия использования",
+      "must_accept_callback": "Сначала необходимо принять условия использования",
+      "success": "Условия приняты!"
     }
   },
   "buttons": {
@@ -160,6 +165,16 @@
       },
       "cancel": {
         "title": "Отмена"
+      },
+      "terms": {
+        "confirm": {
+          "title": "Согласен",
+          "data": "terms:accept"
+        },
+        "terms_url": {
+          "title": "Условия пользования",
+          "url": "https://telegra.ph/Pingly--Usloviya-polzovaniya-12-03"
+        }
       }
     }
   }

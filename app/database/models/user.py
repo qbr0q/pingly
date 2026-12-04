@@ -28,8 +28,16 @@ class User(SQLModel, table=True):
     )
     telegram_id: int = Field(sa_column=Column(BigInteger, unique=True))
     status: str = Field(default=UserStatus.IDLE)
-    topic: str = Field(default=UserTopic.ALL, nullable=True)
+    topic: str = Field(default=UserTopic.ALL)
     gender: str = Field(default=UserGender.ANY)
     search_gender: str = Field(default=UserGender.ANY)
-    interface_language: str
+    interface_language: str | None = Field(nullable=True)
     search_language: str
+    terms_accepted_at: datetime | None = Field(
+        default=None,
+        sa_column=Column(
+            DateTime(),
+            nullable=True,
+        )
+    )
+    terms_version: str | None = Field(nullable=True)

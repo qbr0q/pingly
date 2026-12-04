@@ -29,6 +29,11 @@
     "restriction": {
       "received": "You have received a temporary restriction.\n\nReason: {reason}\nThe restriction is active until: {expires_at}",
       "active": "You cannot start searching because you have an active restriction.\n\nReason: {reason}\nThe restriction expires at: {expires_at}"
+    },
+    "terms": {
+      "must_accept": "To use Pingly, you must accept the terms of use",
+      "must_accept_callback": "You must first accept the terms of use",
+      "success": "The terms are accepted!"
     }
   },
   "buttons": {
@@ -160,6 +165,16 @@
       },
       "cancel": {
         "title": "Cancel"
+      },
+      "terms": {
+        "confirm": {
+          "title": "I agree",
+          "data": "terms:accept"
+        },
+        "terms_url": {
+          "title": "Terms of Use",
+          "url": "https://telegra.ph/Pingly--Terms-of-Use-12-04"
+        }
       }
     }
   }

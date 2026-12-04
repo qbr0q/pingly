@@ -14,6 +14,6 @@ def setup_logging() -> None:
         force=True,
     )
 
-    logging.getLogger("aiogram").setLevel(logging.INFO)
+    logging.getLogger("aiogram").setLevel(logging.WARNING)
     logging.getLogger("sqlalchemy.engine").setLevel(logging.WARNING)
     logging.getLogger("asyncio").setLevel(logging.WARNING)

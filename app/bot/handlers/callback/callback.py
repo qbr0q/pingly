@@ -1,9 +1,14 @@
+from datetime import datetime
+
 from aiogram import F, Router
 from aiogram.types import CallbackQuery
+from aiogram.fsm.context import FSMContext
 
 from app.bot.shemas.keyboards import InlineButtonDTO
 from app.bot.keyboards import inline_keyboards
+from app.bot.handlers.utils import show_main_menu
 from app.core.locales import Translator
+from app.core.legal import CURRENT_TERMS_VERSION
 from app.database.models import User
 from app.services.room import room_manager
 from app.services.user import user_client
@@ -62,6 +67,23 @@ async def handle_share_profile(callback: CallbackQuery,
             text=i18n.get("messages.profile.send_profile"),
             reply_markup=None
         )
+
+
+@router.callback_query(F.data == "terms:accept")
+async def accept_terms(callback: CallbackQuery, state: FSMContext,
+                       i18n: Translator, user: User):
+    user.terms_accepted_at = datetime.now()
+    user.terms_version = CURRENT_TERMS_VERSION
+
+    url_btn_data = i18n.get("system.buttons.terms.terms_url")
+    await callback.message.edit_text(
+        i18n.get("messages.terms.success"),
+        reply_markup=inline_keyboards.get_keyboard_by_data(
+            [url_btn_data]
+        )
+    )
+
+    await show_main_menu(callback.message, state, user, i18n)
 
 
 # fixme: возможность отправки больше одной жалобы

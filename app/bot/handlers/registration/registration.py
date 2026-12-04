@@ -1,6 +1,7 @@
 from aiogram import Router
 from aiogram.types import Message
 from aiogram.fsm.context import FSMContext
+from sqlmodel.ext.asyncio.session import AsyncSession
 
 from app.bot.handlers.states import Registration
 from app.bot.handlers.registration.mapper import BTN_TO_LANG_MAP
@@ -12,6 +13,7 @@ from app.core.enums.user import UserLanguage, UserGender
 from app.core.locales import Translator
 from app.core.services.room import room_service
 from app.core.services.queue import queue_service
+from app.core.middlewares.terms.utils import get_terms_buttons
 from app.database.models import User
 from app.services.queue import queue_manager
 from app.services.user import user_client
@@ -22,12 +24,17 @@ router = Router()
 
 @router.message(Registration.language_choice)
 async def language_process(message: Message, state: FSMContext,
-                           i18n: Translator, user: User):
+                           session: AsyncSession, i18n: Translator, user: User):
     db_lang = BTN_TO_LANG_MAP.get(message.text)
     user.interface_language = db_lang
+    i18n.force_set_lang(db_lang)
 
-    i18n.force_set_lang(user.interface_language)
-    await show_main_menu(message, state, user, i18n)
+    await session.commit()
+
+    await message.answer(
+        i18n.get("messages.terms.must_accept"),
+        reply_markup=get_terms_buttons(i18n)
+    )
 
 
 @router.message(Registration.main_menu)

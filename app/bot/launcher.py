@@ -19,6 +19,7 @@ def include_middleware(dp):
     dp.update.middleware(DbSessionMiddleware(session_pool=SessionLocal))
     dp.update.middleware(UserRegistrationMiddleware())
     dp.update.middleware(TranslateMiddleware())
+    dp.update.middleware(TermsMiddleware())
     dp.errors.outer_middleware(ErrorLoggingMiddleware())
 
 
