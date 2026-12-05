@@ -168,7 +168,3 @@ async def choose_settings_process(message: Message, state: FSMContext,
 
         i18n.force_set_lang(user.interface_language)
         await show_settings_menu(message, state, user, i18n)
-
-
-# fixme: протестировать на случайный ввод (не по кнопкам)
-# fixme: логирование

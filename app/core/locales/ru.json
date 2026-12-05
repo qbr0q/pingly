@@ -80,11 +80,23 @@
       "all": {
         "title": "🌍 Все темы"
       },
-      "it": {
-        "title": "💻 IT"
+      "relationships": {
+        "title": "❤ Отношения и флирт"
       },
-      "crypto": {
-        "title": "📉 Крипта"
+      "politics": {
+        "title": "🌐 Политика"
+      },
+      "movies": {
+        "title": "🎬 Фильмы и сериалы"
+      },
+      "memes": {
+        "title": "6️⃣ 7️⃣ Мемы"
+      },
+      "technology": {
+        "title": "💻 Технологии"
+      },
+      "games": {
+        "title": "🎮 Игры"
       },
       "back": {
         "title": "↩ Назад"
@@ -161,15 +173,19 @@
       }
     },
     "buttons": {
-      "confirm": {
-        "title": "Подтвердить"
-      },
-      "cancel": {
-        "title": "Отмена"
+      "profile": {
+        "confirm": {
+          "title": "Подтвердить",
+          "data": "profile:confirm"
+        },
+        "cancel": {
+          "title": "Отмена",
+          "data": "profile:cancel"
+        }
       },
       "terms": {
         "confirm": {
-          "title": "✅ Согласен",
+          "title": "✅ Согласен(а)",
           "data": "terms:accept"
         },
         "terms_url": {

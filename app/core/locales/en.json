@@ -77,19 +77,31 @@
       }
     },
     "topics": {
-      "all": {
-        "title": "🌍 All topics"
-      },
-      "it": {
-        "title": "💻 IT"
-      },
-      "crypto": {
-        "title": "📉 Crypto"
-      },
-      "back": {
-        "title": "↩ Back"
-      }
-    },
+          "all": {
+            "title": "🌍 All topics"
+          },
+          "relationships": {
+            "title": "❤ Relationships & flirting"
+          },
+          "politics": {
+            "title": "🌐 Politics"
+          },
+          "movies": {
+            "title": "🎬 Movies & TV shows"
+          },
+          "memes": {
+            "title": "6️⃣ 7️⃣ Memes"
+          },
+          "technology": {
+            "title": "💻 Tech"
+          },
+          "games": {
+            "title": "🎮 Gaming"
+          },
+          "back": {
+            "title": "↩ Back"
+          }
+        },
     "settings": {
       "interface_language": {
         "title": "🌐 Interface language"
@@ -161,11 +173,15 @@
       }
     },
     "buttons": {
-      "confirm": {
-        "title": "Confirm"
-      },
-      "cancel": {
-        "title": "Cancel"
+      "profile": {
+        "confirm": {
+          "title": "Confirm",
+          "data": "profile:confirm"
+        },
+        "cancel": {
+          "title": "Cancel",
+          "data": "profile:cancel"
+        }
       },
       "terms": {
         "confirm": {

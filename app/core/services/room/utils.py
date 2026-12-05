@@ -63,12 +63,10 @@ def get_chat_action(msg_value: str, i18n: Translator) -> str | None:
 
 
 def get_profile_buttons(i18n):
-    btn_data = []
-    for k, v in i18n.get("system.buttons").items():
-        btn = v.copy()
-        btn["data"] = f"profile:{k}"
-        btn_data.append(btn)
-    return inline_keyboards.get_keyboard_by_data(btn_data)
+    buttons_data = i18n.get("system.buttons.profile")
+    return inline_keyboards.get_keyboard_by_data(
+        buttons_data.values()
+    )
 
 
 def get_profile_config(
