@@ -105,3 +105,15 @@ redis.call('SADD', queued_key, user_id)
 
 return { "queued", "" }
 """
+
+REMOVE_FROM_QUEUE_SCRIPT = """
+local queue_key = KEYS[1]
+local queue_set_key = KEYS[2]
+local user_id = ARGV[1]
+local lrem_count = tonumber(ARGV[2])
+
+redis.call('LREM', queue_key, lrem_count, user_id)
+redis.call('SREM', queue_set_key, user_id)
+
+return 1
+"""

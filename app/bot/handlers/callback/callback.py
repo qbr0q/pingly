@@ -9,9 +9,12 @@ from app.bot.keyboards import inline_keyboards
 from app.bot.handlers.utils import show_main_menu
 from app.core.locales import Translator
 from app.core.legal import CURRENT_TERMS_VERSION
+from app.core.enums.user import UserTopic
+from app.core.services.queue import queue_service
 from app.database.models import User
 from app.services.room import room_manager
 from app.services.user import user_client
+from app.services.queue import queue_manager
 from .utils import get_reason_mapper, send_report
 
 
@@ -86,4 +89,16 @@ async def accept_terms(callback: CallbackQuery, state: FSMContext,
     await show_main_menu(callback.message, state, user, i18n)
 
 
-# fixme: возможность отправки больше одной жалобы
+@router.callback_query(F.data == "queue:search_all")
+async def process_search_timeout(callback: CallbackQuery, state: FSMContext,
+                                 i18n: Translator, user: User):
+    await queue_manager.remove_from_queue(
+        user
+    )
+    await callback.message.edit_text(
+        i18n.get("messages.search_timeout.search_all"),
+        reply_markup=None
+    )
+    await queue_service.process_search(
+        callback.message, state, user, i18n, UserTopic.ALL
+    )

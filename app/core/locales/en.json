@@ -35,7 +35,11 @@
       "must_accept_callback": "Accept the terms of use first",
       "success": "Terms accepted! ✅"
     },
-    "info": "ℹ Available commands\n\nControl the search and communication using commands or buttons — choose what is more convenient!\n\n/next — find someone to talk to. If you're already chatting, switch to the next one. If you are in the main menu, start the search.\n\n/stop — end the dialog or cancel the search.\n\n/set — configure interests and search parameters.\n\nAll these actions are also available through the buttons in the Pingly menu."
+    "info": "ℹ Available commands\n\nControl the search and communication using commands or buttons — choose what is more convenient!\n\n/next — find someone to talk to. If you're already chatting, switch to the next one. If you are in the main menu, start the search.\n\n/stop — end the dialog or cancel the search.\n\n/set — configure interests and search parameters.\n\nAll these actions are also available through the buttons in the Pingly menu.",
+    "search_timeout": {
+      "timeout": "There are no users in this topic right now, so the search is taking longer than usual.\n\nWould you like to expand your search to all topics?",
+      "search_all": "Search expanded to all topics \uD83C\uDF0D"
+    }
   },
   "buttons": {
     "main_menu": {
@@ -147,6 +151,10 @@
     },
     "send_profile": {
       "title": "👤 Profile"
+    },
+    "search_timeout": {
+      "title": "\uD83C\uDF0D Search all topics",
+      "data": "queue:search_all"
     }
   },
   "system": {

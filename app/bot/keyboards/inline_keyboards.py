@@ -6,9 +6,13 @@ from app.core.locales import i18n
 def get_keyboard_by_path(path, lang=None):
     buttons = i18n.get(path, lang=lang)
 
-    buttons_data = [
-        InlineButtonDTO(**button) for button in buttons.values()
-    ]
+    if "title" in buttons:
+        buttons_data = [InlineButtonDTO(**buttons)]
+    else:
+        buttons_data = [
+            InlineButtonDTO(**button)
+            for button in buttons.values()
+        ]
     return get_inline_keyboard(buttons_data)
 
 

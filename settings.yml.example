@@ -1,3 +1,6 @@
 paths:
   locales: locales_path
+tasks:
+  moderation_schedule: "1"
+  search_timeout: 1
 use_proxy: false

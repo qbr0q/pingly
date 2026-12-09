@@ -7,7 +7,10 @@ from app.taskiq.middlewares import TaskErrorLoggingMiddleware
 
 
 redis_url = config.redis.url
-result_backend = RedisAsyncResultBackend(redis_url=redis_url)
+result_backend = RedisAsyncResultBackend(
+    redis_url=redis_url,
+    result_ex_time=300
+)
 
 broker = RedisStreamBroker(url=redis_url).with_result_backend(result_backend)
 broker.with_middlewares(TaskErrorLoggingMiddleware())
