@@ -1,8 +1,9 @@
 from aiogram import Bot, Dispatcher
+from aiogram.client.session.aiohttp import AiohttpSession
 from aiogram.fsm.storage.redis import RedisStorage
 
 from app.bot.handlers import routers
-from app.core import config
+from app.core import config, settings
 from app.core.utils import DataTransfer
 from app.core.middlewares import *
 from app.core.logger import setup_logging
@@ -24,8 +25,16 @@ def include_middleware(dp):
 
 
 async def setup_app():
-    proxy_client = ProxyClient()
-    bot = Bot(token=config.private.bot_token, session=proxy_client.session)
+    if settings.use_proxy:
+        proxy_client = ProxyClient()
+        session = proxy_client.session
+    else:
+        session = AiohttpSession()
+
+    bot = Bot(
+        token=config.private.bot_token,
+        session=session
+    )
     storage = RedisStorage.from_url(config.redis.url)
     dp = Dispatcher(storage=storage)
 
