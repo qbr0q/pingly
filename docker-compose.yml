@@ -3,7 +3,7 @@ services:
     image: ankane/pgvector:latest
     container_name: pingy_db
     ports:
-      - "5433:5432"
+      - "127.0.0.1:5432:5432"
     env_file:
       - .env
     environment:
@@ -18,7 +18,7 @@ services:
     container_name: pingy_redis
     restart: always
     ports:
-      - "6380:6379"
+      - "127.0.0.1:6379:6379"
   worker:
     build:
       context: .
